@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MNIST CGAN Generator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>MNIST <span class="accent">CGAN</span></h1>
+            <p>Conditional Generative Adversarial Network for Handwritten Digits</p>
+        </header>
+
+        <main>
+            <div class="card glass">
+                <div class="control-panel">
+                    <h3>Select Digit to Generate</h3>
+                    <div class="digit-selector">
+                        {% for i in range(10) %}
+                        <input type="radio" name="digit" id="digit-{{ i }}" value="{{ i }}" {{ 'checked' if i == 0 else '' }}>
+                        <label for="digit-{{ i }}">{{ i }}</label>
+                        {% endfor %}
+                    </div>
+                    <button id="generate-btn" class="glow-on-hover">Generate Digit</button>
+                </div>
+
+                <div class="display-panel">
+                    <div id="image-container" class="image-box">
+                        <div class="placeholder">
+                            <span class="icon">✨</span>
+                            <p>Ready to manifest</p>
+                        </div>
+                    </div>
+                    <div id="loader" class="hidden">
+                        <div class="spinner"></div>
+                        <p>Synthesizing digit...</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <div class="status-indicator">
+                <span class="dot pulse"></span>
+                <span id="status-text">Model Ready</span>
+            </div>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
